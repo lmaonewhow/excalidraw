@@ -70,6 +70,7 @@ export const serializeAsJSON = (
         ? filterOutDeletedFiles(elements, files)
         : // will be stripped from JSON
           undefined,
+    conversation: appState.messages,
   };
 
   return JSON.stringify(data, null, 2);
@@ -82,7 +83,12 @@ export const saveAsJSON = async (
   /** filename */
   name: string = appState.name || DEFAULT_FILENAME,
 ) => {
-  const serialized = serializeAsJSON(elements, appState, files, "local");
+  const serialized = serializeAsJSON(
+    elements,
+    appState,
+    files,
+    "local",
+  );
   const blob = new Blob([serialized], {
     type: MIME_TYPES.excalidraw,
   });

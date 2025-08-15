@@ -442,6 +442,7 @@ export const DEFAULT_ELEMENT_PROPS: {
 
 export const LIBRARY_SIDEBAR_TAB = "library";
 export const CANVAS_SEARCH_TAB = "search";
+export const CONVERSATION_SIDEBAR_TAB = "conversation";
 
 export const DEFAULT_SIDEBAR = {
   name: "default",

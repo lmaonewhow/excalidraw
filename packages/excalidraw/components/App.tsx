@@ -458,6 +458,7 @@ import type {
   GenerateDiagramToCode,
   NullableGridSize,
   Offsets,
+  Message,
 } from "../types";
 import type { RoughCanvas } from "roughjs/bin/canvas";
 import type { Action, ActionResult } from "../actions/types";
@@ -674,6 +675,7 @@ class App extends React.Component<AppProps, AppState> {
       name,
       width: window.innerWidth,
       height: window.innerHeight,
+      messages: [],
     };
 
     this.id = nanoid();
@@ -1611,6 +1613,8 @@ class App extends React.Component<AppProps, AppState> {
                           generateLinkForSelection={
                             this.props.generateLinkForSelection
                           }
+                          messages={this.state.messages}
+                          setMessages={(messages) => this.setState({ messages })}
                         >
                           {this.props.children}
                         </LayerUI>

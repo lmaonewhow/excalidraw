@@ -56,7 +56,7 @@ import type Library from "./data/library";
 import type { FileSystemHandle } from "./data/filesystem";
 import type { ContextMenuItems } from "./components/ContextMenu";
 import type { SnapLine } from "./snapping";
-import type { ImportedDataState } from "./data/types";
+import type { ImportedDataState, Message, Conversation } from "./data/types";
 
 import type { Language } from "./i18n";
 import type { isOverScrollBars } from "./scene/scrollbars";
@@ -442,6 +442,7 @@ export interface AppState {
   // as elements are unlocked, we remove the groupId from the elements
   // and also remove groupId from this map
   lockedMultiSelections: { [groupId: string]: true };
+  messages: readonly Message[];
 }
 
 export type SearchMatch = {
@@ -941,3 +942,5 @@ export type Offsets = Partial<{
   bottom: number;
   left: number;
 }>;
+
+export type { Message, Conversation };

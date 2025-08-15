@@ -10,6 +10,16 @@ import type {
   LibraryItems_anyVersion,
 } from "../types";
 
+export interface Message {
+  id: string;
+  text: string;
+  parentId: string | null;
+  shapeId?: string;
+  pinned?: boolean;
+}
+
+export type Conversation = Message[];
+
 export interface ExportedDataState {
   type: string;
   version: number;
@@ -17,6 +27,7 @@ export interface ExportedDataState {
   elements: readonly ExcalidrawElement[];
   appState: ReturnType<typeof cleanAppStateForExport>;
   files: BinaryFiles | undefined;
+  conversation?: Conversation;
 }
 
 /**
@@ -46,6 +57,7 @@ export interface ImportedDataState {
   scrollToContent?: boolean;
   libraryItems?: LibraryItems_anyVersion;
   files?: BinaryFiles;
+  conversation?: Conversation;
 }
 
 export interface ExportedLibraryData {

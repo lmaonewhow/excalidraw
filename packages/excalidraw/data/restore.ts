@@ -799,11 +799,15 @@ export const restoreAppState = (
       isFiniteNumber(appState.gridStep) ? appState.gridStep : DEFAULT_GRID_STEP,
     ),
     editingFrame: null,
+  messages: appState.messages || [],
   };
 };
 
 export const restore = (
-  data: Pick<ImportedDataState, "appState" | "elements" | "files"> | null,
+  data: Pick<
+    ImportedDataState,
+    "appState" | "elements" | "files" | "conversation"
+  > | null,
   /**
    * Local AppState (`this.state` or initial state from localStorage) so that we
    * don't overwrite local state with default values (when values not
@@ -818,11 +822,17 @@ export const restore = (
     deleteInvisibleElements?: boolean;
   },
 ): RestoredDataState => {
-  return {
+  const restoredData = {
     elements: restoreElements(data?.elements, localElements, elementsConfig),
     appState: restoreAppState(data?.appState, localAppState || null),
     files: data?.files || {},
   };
+
+  if (data?.conversation) {
+    restoredData.appState.messages = data.conversation;
+  }
+
+  return restoredData;
 };
 
 const restoreLibraryItem = (libraryItem: LibraryItem) => {

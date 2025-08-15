@@ -2,6 +2,7 @@ import clsx from "clsx";
 
 import {
   CANVAS_SEARCH_TAB,
+  CONVERSATION_SIDEBAR_TAB,
   DEFAULT_SIDEBAR,
   LIBRARY_SIDEBAR_TAB,
   composeEventHandlers,
@@ -15,12 +16,14 @@ import { useUIAppState } from "../context/ui-appState";
 import "../components/dropdownMenu/DropdownMenu.scss";
 
 import { useExcalidrawSetAppState } from "./App";
+import { ConversationPanel } from "./ConversationPanel";
 import { LibraryMenu } from "./LibraryMenu";
 import { SearchMenu } from "./SearchMenu";
 import { Sidebar } from "./Sidebar/Sidebar";
 import { withInternalFallback } from "./hoc/withInternalFallback";
-import { LibraryIcon, searchIcon } from "./icons";
+import { LibraryIcon, messageCircleIcon, searchIcon } from "./icons";
 
+import type { Message } from "../types";
 import type { SidebarProps, SidebarTriggerProps } from "./Sidebar/common";
 
 const DefaultSidebarTrigger = withInternalFallback(
@@ -61,12 +64,16 @@ export const DefaultSidebar = Object.assign(
       className,
       onDock,
       docked,
+      messages,
+      setMessages,
       ...rest
     }: Merge<
       MarkOptional<Omit<SidebarProps, "name">, "children">,
       {
         /** pass `false` to disable docking */
         onDock?: SidebarProps["onDock"] | false;
+        messages: readonly Message[];
+        setMessages: (messages: Message[]) => void;
       }
     >) => {
       const appState = useUIAppState();
@@ -105,6 +112,9 @@ export const DefaultSidebar = Object.assign(
                 <Sidebar.TabTrigger tab={LIBRARY_SIDEBAR_TAB}>
                   {LibraryIcon}
                 </Sidebar.TabTrigger>
+                <Sidebar.TabTrigger tab={CONVERSATION_SIDEBAR_TAB}>
+                  {messageCircleIcon}
+                </Sidebar.TabTrigger>
                 <DefaultSidebarTabTriggersTunnel.Out />
               </Sidebar.TabTriggers>
             </Sidebar.Header>
@@ -113,6 +123,9 @@ export const DefaultSidebar = Object.assign(
             </Sidebar.Tab>
             <Sidebar.Tab tab={CANVAS_SEARCH_TAB}>
               <SearchMenu />
+            </Sidebar.Tab>
+            <Sidebar.Tab tab={CONVERSATION_SIDEBAR_TAB}>
+              <ConversationPanel messages={messages} setMessages={setMessages} />
             </Sidebar.Tab>
             {children}
           </Sidebar.Tabs>

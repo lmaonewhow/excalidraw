@@ -72,6 +72,7 @@ import type {
   BinaryFiles,
   UIAppState,
   AppClassProperties,
+  Message,
 } from "../types";
 
 interface LayerUIProps {
@@ -80,6 +81,8 @@ interface LayerUIProps {
   files: BinaryFiles;
   canvas: HTMLCanvasElement;
   setAppState: React.Component<any, AppState>["setState"];
+  messages: readonly Message[];
+  setMessages: (messages: Message[]) => void;
   elements: readonly NonDeletedExcalidrawElement[];
   onLockToggle: () => void;
   onHandToolToggle: () => void;
@@ -153,6 +156,8 @@ const LayerUI = ({
   app,
   isCollaborating,
   generateLinkForSelection,
+  messages,
+  setMessages,
 }: LayerUIProps) => {
   const device = useDevice();
   const tunnels = useInitializeTunnels();
@@ -387,6 +392,8 @@ const LayerUI = ({
             `(${device.editor.isMobile ? "mobile" : "desktop"})`,
           );
         }}
+        messages={appState.messages}
+        setMessages={(messages) => setAppState({ messages })}
       />
     );
   };
